@@ -1,12 +1,18 @@
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, screen } = require('electron');
 const path = require('path');
 
 let mainWindow;
 
 function createWindow() {
+  const { width: sw, height: sh } = screen.getPrimaryDisplay().workAreaSize;
+  const winWidth = 200;
+  const winHeight = 200;
+
   mainWindow = new BrowserWindow({
-    width: 200,
-    height: 200,
+    width: winWidth,
+    height: winHeight,
+    x: sw - winWidth,
+    y: sh - winHeight,
     transparent: true,
     frame: false,
     alwaysOnTop: true,

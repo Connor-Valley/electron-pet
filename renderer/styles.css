@@ -44,6 +44,13 @@ body {
     100% { transform: translateY(0); }
 }
 
+@keyframes backflip {
+    0%   { transform: translateY(0) rotate(0deg); }
+    30%  { transform: translateY(-40px) rotate(180deg); }
+    60%  { transform: translateY(-40px) rotate(360deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+}
+
 @keyframes blink {
     0%, 90%, 100% {
         transform: scaleY(1);

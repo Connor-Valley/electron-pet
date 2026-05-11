@@ -35,33 +35,53 @@ document.addEventListener('mouseup', () => {
     dragging = false;
 });
 
-// Click to pet - every 5 clicks triggers a jump
 const petBody = document.querySelector('.pet-body');
+
+function playAnimation(name, duration) {
+    petBody.style.animation = 'none';
+    petBody.offsetHeight; // force reflow
+    petBody.style.animation = `${name} ${duration}ms ease-in-out`;
+    return new Promise(resolve => setTimeout(() => {
+        petBody.style.animation = '';
+        resolve();
+    }, duration));
+}
+
+// Random idle jumps every 8–20 seconds
+function scheduleIdleJump() {
+    const delay = 8000 + Math.random() * 12000;
+    setTimeout(async () => {
+        await playAnimation('jump', 600);
+        scheduleIdleJump();
+    }, delay);
+}
+scheduleIdleJump();
+
+// Click to pet
 let clickCount = 0;
-let jumpTimeout = null;
+let clickResetTimer = null;
+const CLICK_WINDOW_MS = 3000;
 
 pet.addEventListener('click', (e) => {
     e.stopPropagation();
     clickCount++;
 
-    if (clickCount >= 5) {
+    clearTimeout(clickResetTimer);
+    clickResetTimer = setTimeout(() => { clickCount = 0; }, CLICK_WINDOW_MS);
+
+    if (clickCount >= 20) {
         clickCount = 0;
-        clearTimeout(jumpTimeout);
-        petBody.style.animation = 'none';
-        petBody.offsetHeight; // force reflow to restart animation
-        petBody.style.animation = 'jump 0.6s ease-in-out';
-        jumpTimeout = setTimeout(() => {
-            petBody.style.animation = '';
-        }, 600);
+        clearTimeout(clickResetTimer);
+        playAnimation('backflip', 700);
+    } else if (clickCount % 5 === 0) {
+        playAnimation('jump', 600);
     }
 
-    // Create heart element
     const heart = document.createElement('div');
     heart.className = 'heart';
     heart.textContent = '❤️';
     heart.style.left = `${e.clientX}px`;
     heart.style.top = `${e.clientY}px`;
-
     petContainer.appendChild(heart);
     setTimeout(() => heart.remove(), 1000);
 });

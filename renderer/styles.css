@@ -24,50 +24,24 @@ body {
 }
 
 .pet-body {
-    width: 80px;
-    height: 80px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    background-image: url('../assets/dog.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
     position: absolute;
-    animation: bounce 2s ease-in-out infinite;
+    image-rendering: pixelated; /* Keeps pixel art crisp */
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
 }
 
-.pet-eye {
-    width: 12px;
-    height: 12px;
-    background: white;
-    border-radius: 50%;
-    position: absolute;
-    top: 28px;
-    animation: blink 3s ease-in-out infinite;
-}
-
-.pet-eye::after {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: #333;
-    border-radius: 50%;
-    position: absolute;
-    top: 3px;
-    left: 3px;
-}
-
-.pet-eye-left {
-    left: 20px;
-}
-
-.pet-eye-right {
-    right: 20px;
-}
-
-@keyframes bounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
+@keyframes jump {
+    0%   { transform: translateY(0); }
+    25%  { transform: translateY(-18px); }
+    50%  { transform: translateY(0); }
+    75%  { transform: translateY(-18px); }
+    100% { transform: translateY(0); }
 }
 
 @keyframes blink {
